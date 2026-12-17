@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>ШІ в освіті</title>
+<meta name="claude:search" content="Коротка реклама теми штучного інтелекту в освіті з демо персонального генератора конспектів і тестів. Вставляєш текст, отримуєш тези, ключові поняття, підсумок і тест з поясненнями. Є короткий блок про спеціальність F3 «Комп’ютерні науки». Темне оформлення, анімація, мобільне меню.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#070a14; --surface:#111a30; --line:rgba(160,180,255,.14);
+  --ink:#eef2ff; --ink-2:#aab4d4; --ink-3:#6f7aa0;
+  --indigo:#7c6cff; --mint:#3ff2c2; --sun:#ffc35a; --rose:#ff7aa8;
+  --grad:linear-gradient(120deg,#7c6cff 0%,#3ff2c2 100%);
+  --r:22px;
+  --f-display:"Unbounded",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  font-family:var(--f-body);background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;
+  padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px));
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(60vw 50vw at 10% -10%,rgba(124,108,255,.28),transparent 60%),
+    radial-gradient(50vw 45vw at 100% 20%,rgba(63,242,194,.16),transparent 60%),
+    radial-gradient(40vw 40vw at 40% 110%,rgba(255,122,168,.12),transparent 60%);
+}
+::selection{background:rgba(124,108,255,.45)}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint)}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;text-wrap:balance;letter-spacing:-.01em}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
+
+/* навігація */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(7,10,20,.6);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:15px;text-decoration:none}
+.logo-mark{width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;color:#06100d;font-family:var(--f-mono);font-size:12px;font-weight:500}
+.links{display:flex;gap:26px}
+.links a{color:var(--ink-2);text-decoration:none;font-size:14px;transition:color .2s}
+.links a:hover{color:var(--ink)}
+.menu-btn{display:none;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer}
+@media(max-width:820px){
+  .menu-btn{display:inline-flex}
+  .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:rgba(7,10,20,.97);border-bottom:1px solid var(--line)}
+  .links.open{display:flex}
+  .links a{padding:15px 20px;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}
+}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:600;font-size:15px;padding:14px 24px;border-radius:14px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s;white-space:nowrap}
+.btn-main{background:var(--grad);color:#06100d;box-shadow:0 10px 30px rgba(124,108,255,.35)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(63,242,194,.3)}
+.btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{transform:translateY(-2px);border-color:rgba(160,180,255,.4)}
+.btn-sm{padding:12px 20px;font-size:14px}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px}
+.hero-inner{max-width:900px;margin:0 auto;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:999px;padding:7px 16px;font-size:13px;color:var(--ink-2);margin-bottom:26px}
+.pill b{width:7px;height:7px;border-radius:50%;background:var(--mint);animation:ping 2.2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(63,242,194,.6)}70%{box-shadow:0 0 0 10px rgba(63,242,194,0)}100%{box-shadow:0 0 0 0 rgba(63,242,194,0)}}
+h1{font-size:clamp(34px,5.6vw,68px);line-height:1.05;font-weight:900}
+h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--ink-2);font-size:clamp(16px,1.7vw,19px);max-width:620px;margin:22px auto 34px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.hero-demo{margin-top:56px}
+
+/* before/after */
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch;max-width:900px;margin:0 auto;text-align:left}
+.ba-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;min-width:0}
+.ba-box b{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:12px}
+.ba-box p{color:var(--ink-2);font-size:14.5px}
+.ba-out{border-color:rgba(63,242,194,.4)}
+.ba-out b{color:var(--mint)}
+.ba-out ul{list-style:none}
+.ba-out li{color:var(--ink);font-size:14.5px;padding:6px 0 6px 20px;position:relative}
+.ba-out li::before{content:"";position:absolute;left:2px;top:14px;width:8px;height:8px;border-radius:2px;background:var(--grad)}
+.ba-arrow{align-self:center;font-size:28px;color:var(--mint)}
+@media(max-width:760px){.ba{grid-template-columns:1fr}.ba-arrow{transform:rotate(90deg);justify-self:center}}
+
+/* секції */
+section{padding:110px 0}
+.head{text-align:center;max-width:720px;margin:0 auto 56px}
+.head .mono{display:block;margin-bottom:14px}
+.head h2{font-size:clamp(28px,4vw,44px);font-weight:800}
+.head p{color:var(--ink-2);margin-top:16px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* картки */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-6px);border-color:rgba(124,108,255,.5)}
+.ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;margin-bottom:20px}
+.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:17px;margin-bottom:10px}
+.card p{color:var(--ink-2);font-size:14.5px}
+
+/* генератор */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,36px);box-shadow:0 40px 90px rgba(0,0,0,.4)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-2);cursor:pointer;font:inherit;font-size:13.5px;transition:all .2s}
+.tab:hover{color:var(--ink)}
+.tab.active{background:var(--grad);color:#06100d;border-color:transparent;font-weight:600}
+.input-label{display:block;margin:4px 0 10px;color:var(--ink-2);font-size:13px;font-weight:600}
+textarea{width:100%;min-height:160px;resize:vertical;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:16px;color:var(--ink);font:inherit;font-size:14.5px;padding:16px;line-height:1.65}
+textarea:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 4px rgba(124,108,255,.18)}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.chip{font:inherit;font-size:12.5px;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;background:transparent}
+.chip:hover{color:var(--ink);border-color:var(--mint)}
+.gen-controls{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px;align-items:flex-end}
+.choice-control{display:flex;flex-direction:column;gap:7px}
+.choice-label{font-size:12px;color:var(--ink-3);font-weight:600}
+.choice-group{display:flex;gap:6px;flex-wrap:wrap;padding:5px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.25)}
+.choice-btn{border:1px solid transparent;border-radius:10px;padding:9px 12px;background:transparent;color:var(--ink-2);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.choice-btn:hover{color:var(--ink)}
+.choice-btn.active{color:var(--ink);background:rgba(124,108,255,.25);border-color:rgba(124,108,255,.6)}
+.native-select{display:none}
+.status{display:none;align-items:center;gap:10px;margin-top:20px;color:var(--ink-2);font-size:13.5px}
+.status.on{display:flex}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.15);border-top-color:var(--mint);animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.results{margin-top:30px;display:none;grid-template-columns:1fr 1fr;gap:22px}
+.results.on{display:grid}
+.results.single{grid-template-columns:1fr}
+@media(max-width:860px){.results.on{grid-template-columns:1fr}}
+.res{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:var(--r);padding:24px;min-width:0}
+.res h3{display:flex;align-items:center;gap:10px;font-size:15px;margin-bottom:18px;flex-wrap:wrap}
+.badge{font-family:var(--f-mono);font-size:10.5px;padding:4px 10px;border-radius:999px;background:rgba(63,242,194,.12);color:var(--mint);border:1px solid rgba(63,242,194,.35);letter-spacing:.06em;text-transform:uppercase}
+.thesis{display:flex;gap:12px;margin-bottom:12px;opacity:0;transform:translateY(10px);animation:in .5s forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.thesis .dot{width:8px;height:8px;flex:none;border-radius:50%;margin-top:9px;background:var(--grad)}
+.thesis p{font-size:14.5px;color:#d5dcf2}
+.term-cloud{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.term{font-size:12.5px;padding:6px 13px;border-radius:10px;background:rgba(124,108,255,.16);border:1px solid rgba(124,108,255,.4);color:#ddd7ff;opacity:0;transform:scale(.85);animation:pop .4s forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.summary-box{font-size:14px;color:var(--ink-2);border-left:3px solid var(--mint);padding:12px 16px;background:rgba(63,242,194,.06);border-radius:0 12px 12px 0;margin-top:18px;line-height:1.7}
+.q-block{border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;opacity:0;transform:translateY(12px);animation:in .5s forwards}
+.q-text{font-size:14.5px;font-weight:600;margin-bottom:13px}
+.qnum{color:var(--mint);margin-right:8px;font-family:var(--f-mono)}
+.opt{width:100%;text-align:left;color:var(--ink);font:inherit;display:flex;align-items:center;gap:11px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;font-size:14px;background:rgba(255,255,255,.02);transition:all .2s}
+.opt:hover{border-color:rgba(63,242,194,.5);background:rgba(63,242,194,.05)}
+.opt .radio{width:17px;height:17px;flex:none;border-radius:50%;border:2px solid var(--ink-3)}
+.opt.correct{border-color:var(--mint);background:rgba(63,242,194,.1)}
+.opt.correct .radio{border-color:var(--mint);background:var(--mint)}
+.opt.wrong{border-color:var(--rose);background:rgba(255,122,168,.1)}
+.opt.wrong .radio{border-color:var(--rose);background:var(--rose)}
+.opt.disabled{pointer-events:none}
+.mark{font-size:11px;padding:2px 8px;border-radius:6px;margin-left:auto;font-family:var(--f-mono)}
+.mark.good{background:rgba(63,242,194,.2);color:var(--mint)}
+.mark.bad{background:rgba(255,122,168,.2);color:var(--rose)}
+.explain{display:none;margin-top:10px;font-size:13px;color:var(--ink-2);background:rgba(255,255,255,.04);border-radius:10px;padding:10px 13px}
+.explain.show{display:block;animation:in .4s}
+.score-wrap{display:none;align-items:center;gap:16px;margin-top:18px}
+.score-wrap.on{display:flex}
+.ring{width:66px;height:66px;position:relative;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:14px}
+.score-txt{font-size:14px;color:var(--ink-2)}
+.score-txt b{color:var(--ink);font-size:16px}
+
+/* як працює */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:all .3s}
+.step:hover,.step.active{transform:translateY(-5px);border-color:rgba(63,242,194,.5)}
+.step-n{font-family:var(--f-mono);font-size:13px;color:var(--mint);margin-bottom:14px;display:block}
+.step h3{font-size:16px;margin-bottom:8px}
+.step p{color:var(--ink-2);font-size:14px}
+.step-detail{display:none;margin-top:22px;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:18px;padding:24px 28px;font-size:15px;color:#d5dcf2;line-height:1.75}
+.step-detail.open{display:block;animation:in .4s}
+.step-detail b{color:var(--mint)}
+
+/* спеціальність (коротко) */
+.spec{display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,40px)}
+.spec p{color:var(--ink-2);max-width:560px}
+.spec p b{color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tags span{font-family:var(--f-mono);font-size:13px;padding:8px 14px;border-radius:12px;background:rgba(63,242,194,.07);border:1px solid rgba(63,242,194,.25);color:#c9fff1}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:22px}
+.learn div{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:16px;padding:16px}
+.learn b{display:block;font-family:var(--f-display);font-size:14px;margin-bottom:6px}
+.learn span{color:var(--ink-2);font-size:13.5px}
+
+/* низ */
+footer{border-top:1px solid var(--line);padding:70px 0 40px;background:rgba(0,0,0,.25)}
+.foot{display:grid;grid-template-columns:1.2fr 1fr;gap:48px}
+@media(max-width:760px){.foot{grid-template-columns:1fr}}
+.foot h3{font-size:15px;margin-bottom:16px}
+.foot p{color:var(--ink-2);font-size:14px}
+.author{display:inline-flex;align-items:center;gap:14px;margin-top:18px;padding:14px 18px;border-radius:16px;background:rgba(124,108,255,.12);border:1px solid rgba(124,108,255,.35)}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#06100d;font-family:var(--f-display);font-weight:700;font-size:14px;flex:none}
+.author strong{display:block;font-size:15px}
+.author span{font-size:13px;color:var(--ink-2)}
+.src{list-style:none}
+.src li{margin-bottom:12px}
+.src a{color:var(--ink);text-decoration:none;font-size:14.5px;border-bottom:1px dashed rgba(63,242,194,.5);padding-bottom:2px;transition:color .2s}
+.src a:hover{color:var(--mint)}
+.copy{margin-top:50px;padding-top:22px;border-top:1px solid var(--line);color:var(--ink-3);font-size:13px;text-align:center}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="logo-mark">AI</span>ШІ в освіті</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Меню</button>
+    <div class="links" id="links">
+      <a href="#generator">Спробувати</a>
+      <a href="#why">Навіщо</a>
+      <a href="#how">Як працює</a>
+      <a href="#specialty">Спеціальність</a>
+      <a href="#author">Автор</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <h1>ШІ може <span class="g">допомогти вчитися</span> швидше</h1>
+    <p class="lead">Вставляєш навчальний текст — отримуєш конспект і тест за секунди. Спробуй прямо зараз.</p>
+    <div class="cta">
+      <a class="btn btn-main" href="#generator">▶ Спробувати</a>
+      <a class="btn btn-ghost" href="#why">Навіщо це</a>
+    </div>
+
+    <div class="hero-demo">
+      <div class="ba">
+        <div class="ba-box"><b>Текст</b><p>Нейронна мережа складається з шарів штучних нейронів. Навчання відбувається через підлаштування ваг. Глибоке навчання використовує багатошарові мережі.</p></div>
+        <div class="ba-arrow">→</div>
+        <div class="ba-box ba-out"><b>Конспект</b><ul><li>Нейронна мережа — шари нейронів</li><li>Навчання — підлаштування ваг</li><li>Глибоке навчання — багатошарові мережі</li></ul></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="generator" style="padding-top:60px">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="mono">спробуй сам</span>
+      <h2>Генератор конспектів і тестів</h2>
+      <p>Обери демо-матеріал про ШІ в освіті або встав свій текст.</p>
+    </div>
+    <div class="panel reveal">
+      <div class="tabs" id="topicTabs"></div>
+      <label class="input-label" for="srcText">Вхідний матеріал</label>
+      <textarea id="srcText" placeholder="Встав сюди навчальний текст або обери тему вище…"></textarea>
+      <div class="chip-row">
+        <span style="font-size:12px;color:var(--ink-3)">Порада:</span>
+        <button class="chip" id="chipDemo" type="button">заповнити прикладом</button>
+        <button class="chip" id="chipClear" type="button">очистити</button>
+      </div>
+      <div class="gen-controls">
+        <div class="choice-control">
+          <span class="choice-label">Обсяг конспекту</span>
+          <div class="choice-group" role="group" aria-label="Обсяг конспекту">
+            <button type="button" class="choice-btn" data-select="summaryLen" data-value="5">5 тез</button>
+            <button type="button" class="choice-btn active" data-select="summaryLen" data-value="7">7 тез</button>
+            <button type="button" class="choice-btn" data-select="summaryLen" data-value="9">9 тез</button>
+          </div>
+        </div>
+        <div class="choice-control">
+          <span class="choice-label">Кількість запитань</span>
+          <div class="choice-group" role="group" aria-label="Кількість запитань">
+            <button type="button" class="choice-btn" data-select="testLen" data-value="4">4</button>
+            <button type="button" class="choice-btn active" data-select="testLen" data-value="6">6</button>
+            <button type="button" class="choice-btn" data-select="testLen" data-value="8">8</button>
+          </div>
+        </div>
+        <select id="summaryLen" class="native-select" aria-hidden="true" tabindex="-1"><option value="5">5</option><option value="7" selected>7</option><option value="9">9</option></select>
+        <select id="testLen" class="native-select" aria-hidden="true" tabindex="-1"><option value="4">4</option><option value="6" selected>6</option><option value="8">8</option></select>
+        <button class="btn btn-main btn-sm" id="btnSummary" type="button">✨ Конспект</button>
+        <button class="btn btn-ghost btn-sm" id="btnTest" type="button">❓ Тест</button>
+      </div>
+      <div class="status" id="status"><span class="spin"></span><span id="statusText">Алгоритм аналізує навчальний матеріал…</span></div>
+    </div>
+    <div class="results" id="results">
+      <div class="res" id="summaryCard">
+        <h3>Конспект <span class="badge">згенеровано</span></h3>
+        <div id="theses"></div>
+        <div class="term-cloud" id="terms"></div>
+        <div class="summary-box" id="summaryBox"></div>
+      </div>
+      <div class="res" id="testCard">
+        <h3>Тест <span class="badge" id="testBadge">0 з 0</span></h3>
+        <div id="questions"></div>
+        <div class="score-wrap" id="scoreWrap">
+          <div class="ring">
+            <svg width="66" height="66"><circle cx="33" cy="33" r="28" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="6"/><circle id="ringArc" cx="33" cy="33" r="28" fill="none" stroke="url(#g1)" stroke-width="6" stroke-linecap="round" stroke-dasharray="175.9" stroke-dashoffset="175.9"/><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c6cff"/><stop offset="1" stop-color="#3ff2c2"/></linearGradient></defs></svg>
+            <span class="val" id="ringVal">0%</span>
+          </div>
+          <div class="score-txt"><b id="scoreBig">0</b> правильних відповідей<br><span id="scoreMsg"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="mono">навіщо це</span>
+      <h2>Що дає ШІ в навчанні</h2>
+    </div>
+    <div class="grid3 reveal">
+      <div class="card"><div class="ic" style="background:rgba(63,242,194,.14);color:#3ff2c2"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Швидше вчити</h3><p>Головне з великого тексту за хвилини, а не за вечір.</p></div>
+      <div class="card"><div class="ic" style="background:rgba(124,108,255,.16);color:#b9b0ff"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M4 12a8 8 0 1 0 8-8"/></svg></div><h3>Бачити слабкі місця</h3><p>Тест показує, які поняття ще не засвоєні до іспиту.</p></div>
+      <div class="card"><div class="ic" style="background:rgba(255,195,90,.14);color:#ffc35a"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><h3>Під тебе</h3><p>Обсяг конспекту й кількість запитань обираєш сам.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="mono">за лаштунками</span>
+      <h2>Як працює генератор</h2>
+      <p>Натисни на крок, щоб побачити, що відбувається з текстом.</p>
+    </div>
+    <div class="steps reveal">
+      <button class="step" type="button" data-step="0"><span class="step-n">01</span><h3>Аналіз тексту</h3><p>Текст ділиться на речення та слова.</p></button>
+      <button class="step" type="button" data-step="1"><span class="step-n">02</span><h3>Головне</h3><p>Частотний аналіз знаходить ключові поняття.</p></button>
+      <button class="step" type="button" data-step="2"><span class="step-n">03</span><h3>Конспект</h3><p>Відібрані речення стають тезами й підсумком.</p></button>
+      <button class="step" type="button" data-step="3"><span class="step-n">04</span><h3>Тест</h3><p>Запитання з варіантами відповідей і поясненнями.</p></button>
+    </div>
+    <div class="step-detail" id="stepDetail"><div id="stepInner"></div></div>
+  </div>
+</section>
+
+<section id="specialty" style="padding-top:40px">
+  <div class="wrap">
+    <div class="spec reveal">
+      <div>
+        <span class="mono">а хто це створює</span>
+        <h2 style="font-size:clamp(22px,3vw,30px);margin:12px 0">Спеціальність F3 «Комп’ютерні науки»</h2>
+        <p>Такі інструменти пишуть фахівці цієї спеціальності. З першого курсу ти пишеш код і робиш проєкти, а не тільки слухаєш лекції.</p>
+        <div class="tags"><span>Python</span><span>JavaScript</span><span>C++</span><span>Data Science</span><span>AI / ML</span></div>
+        <div class="learn">
+          <div><b>Програмування</b><span>Пишеш код на Python, JavaScript і C++</span></div>
+          <div><b>Дані</b><span>Аналізуєш великі масиви інформації</span></div>
+          <div><b>Штучний інтелект</b><span>Навчаєш моделі розпізнавати текст і зображення</span></div>
+          <div><b>Свої проєкти</b><span>Від ідеї до працюючого застосунку</span></div>
+        </div>
+        <p style="margin-top:18px">Після навчання: розробник, аналітик даних, AI-інженер або фахівець з кібербезпеки.</p>
+      </div>
+      <a class="btn btn-ghost" href="https://vstup.vntu.edu.ua/bakalavrat/spetsialnosti-bakalavratu/spetsialnist-f3-kompiuterni-nauky-bakalavr" target="_blank" rel="noopener noreferrer">Програма ВНТУ ↗</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="author">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h3>Автор</h3>
+        <p>Індивідуальна робота № 2 з дисципліни «Вступ до фаху».</p>
+        <div class="author">
+          <div class="avatar">ДШ</div>
+          <div><strong>Дмитро Шпак</strong><span>Студент групи 1КН-26Б</span></div>
+        </div>
+      </div>
+      <div>
+        <h3>Джерела</h3>
+        <ul class="src">
+          <li><a href="https://vstup.vntu.edu.ua/bakalavrat/spetsialnosti-bakalavratu/spetsialnist-f3-kompiuterni-nauky-bakalavr" target="_blank" rel="noopener noreferrer">ВНТУ — програма спеціальності F3</a></li>
+          <li><a href="https://www.unesco.org/en/articles/ai-competency-framework-students" target="_blank" rel="noopener noreferrer">UNESCO — компетентності з ШІ для учнів і студентів</a></li>
+          <li><a href="https://www.w3.org/TR/html52/" target="_blank" rel="noopener noreferrer">W3C — специфікація HTML 5.2</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer">MDN Web Docs — JavaScript</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">Навчальний демонстраційний проєкт. Генератор працює у браузері як алгоритмічний прототип; зовнішня модель ШІ не підключена.</div>
+  </div>
+</footer>
+
+<script>
+/* мобільне меню */
+const menuBtn=document.getElementById('menuBtn'),links=document.getElementById('links');
+menuBtn.addEventListener('click',()=>{const o=menuBtn.getAttribute('aria-expanded')==='true';menuBtn.setAttribute('aria-expanded',String(!o));links.classList.toggle('open',!o);});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}));
+
+/* появи при прокручуванні; через 4 с усе видиме (зручно для скриншотів) */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('.reveal:not(.in)').forEach(el=>{el.classList.add('in');io.unobserve(el);}),4000);
+
+/* деталі кроків */
+const stepsInfo=[
+ 'На першому етапі текст <b>обробляється</b>: розбивається на речення та слова. Кожному реченню присвоюється вага на основі частоти ключових слів, позиції в тексті та довжини.',
+ 'Далі працює <b>частотний аналіз</b>: слова, що повторюються найчастіше (і не є службовими), стають кандидатами в головні поняття. Другорядні деталі відсіюються, тому результат варто перевірити.',
+ 'Відібрані речення <b>сортуються</b> за порядком у тексті й перетворюються на тези. Поняття формують список термінів, а короткий підсумок збирається з найважливіших речень.',
+ 'Для кожного головного поняття створюється <b>запитання</b>: правильна відповідь береться з тексту, а хибні варіанти — з інших понять матеріалу. Після відповіді показується пояснення й підсумковий результат.'
+];
+const detail=document.getElementById('stepDetail'),inner=document.getElementById('stepInner');
+document.querySelectorAll('.step').forEach(card=>{
+  card.addEventListener('click',()=>{
+    const same=card.classList.contains('active');
+    document.querySelectorAll('.step').forEach(c=>c.classList.remove('active'));
+    detail.classList.remove('open');
+    if(same)return;
+    card.classList.add('active');
+    inner.innerHTML=stepsInfo[+card.dataset.step];
+    detail.classList.add('open');
+  });
+});
+</script>
+
+<script>
+/* ================= ДАНІ: ТЕМИ ================= */
+const TOPICS=[
+ {name:'ШІ в освіті',text:
+`Штучний інтелект — це сукупність технологій, які дають змогу комп’ютерним системам виконувати завдання, що зазвичай потребують людського інтелекту. В освіті ШІ може допомагати учням і студентам опрацьовувати навчальні матеріали, знаходити потрібну інформацію та повторювати складні теми. Персоналізоване навчання враховує темп, рівень знань і потреби конкретного здобувача освіти. Генератор конспектів аналізує навчальний текст і виділяє головні думки, ключові поняття та важливі факти. Структурований конспект допомагає швидше повторити тему й побачити зв’язки між поняттями. Генератор тестів створює запитання для самоперевірки та допомагає визначити, які частини матеріалу потрібно повторити. Автоматичний зворотний зв’язок пояснює помилки й показує правильні відповіді. ШІ може адаптувати складність завдань відповідно до результатів навчання. Водночас результати роботи штучного інтелекту можуть містити неточності, тому важливу інформацію потрібно перевіряти за надійними джерелами. Учитель залишається важливим учасником освітнього процесу, адже саме він оцінює якість матеріалів і допомагає розвивати критичне мислення. Персональний генератор конспектів і тестів не замінює навчання, а є допоміжним інструментом для кращого розуміння та закріплення знань.`,
+  q:[
+   {q:'Що таке штучний інтелект?',opts:['Лише комп’ютерна гра','Технології для виконання завдань, що потребують інтелекту','Тип монітора','Операційна система'],a:1,ex:'ШІ — це технології, що дають комп’ютерним системам змогу виконувати інтелектуальні завдання.'},
+   {q:'Для чого потрібен генератор конспектів?',opts:['Для видалення навчального тексту','Для виділення головних думок і понять','Для зміни операційної системи','Для створення паролів'],a:1,ex:'Генератор допомагає структурувати матеріал і виділити його основний зміст.'},
+   {q:'Що дає персоналізоване навчання?',opts:['Однакові завдання для всіх','Урахування темпу та потреб учня','Відмову від навчальних матеріалів','Автоматичне виставлення оцінок без перевірки'],a:1,ex:'Персоналізація враховує рівень знань, темп і потреби конкретного здобувача освіти.'},
+   {q:'Навіщо потрібен генератор тестів?',opts:['Для самоперевірки знань','Для форматування документів','Для пошуку вірусів','Для налаштування мережі'],a:0,ex:'Тести допомагають перевірити розуміння теми та знайти питання для повторення.'},
+   {q:'Чому потрібно перевіряти відповіді ШІ?',opts:['ШІ ніколи не створює текст','Результати можуть містити неточності','Перевірка заборонена','ШІ працює лише без інтернету'],a:1,ex:'ШІ може помилятися, тому важливі твердження потрібно звіряти з надійними джерелами.'},
+   {q:'Чи замінює ШІ вчителя?',opts:['Так, повністю','Ні, він є допоміжним інструментом','Так, у всіх предметах','Лише під час іспитів'],a:1,ex:'ШІ може підтримувати навчання, але роль учителя в поясненні та оцінюванні залишається важливою.'},
+   {q:'Що може показати зворотний зв’язок у тесті?',opts:['Лише назву програми','Помилки та правильні відповіді з поясненнями','Швидкість інтернету','Розмір екрана'],a:1,ex:'Зворотний зв’язок допомагає зрозуміти помилку й повторити потрібний матеріал.'},
+   {q:'Яка головна мета персонального генератора?',opts:['Замінити самостійне навчання','Допомогти краще зрозуміти й закріпити знання','Скасувати перевірку джерел','Приховати складні теми'],a:1,ex:'Генератор — це допоміжний засіб для опрацювання матеріалу та закріплення знань.'}
+  ]},
+ {name:'Як працює ШІ',text:
+`Штучний інтелект — це системи, що виконують задачі, які потребують людського інтелекту: розпізнавання мови, зображень, прийняття рішень. Основа сучасного ШІ — машинне навчання, де модель сама знаходить закономірності у даних. Нейронна мережа складається з шарів штучних нейронів, кожен з яких обробляє сигнали та передає їх далі. Навчання відбувається через підлаштування вагових коефіцієнтів згідно з помилкою прогнозу. Глибоке навчання використовує багатошарові мережі для розв’язання складних задач. Для навчання потрібні великі масиви даних та значна обчислювальна потужність. Найпоширеніший алгоритм навчання — зворотне поширення помилки разом із градієнтним спуском. Мережа отримує вхідні дані, робить прогноз, порівнює його з правильною відповіддю і коригує себе. Після багатьох ітерацій модель навчається розпізнавати складні патерни. ШІ вже застосовується в медицині, транспорті, освіті та розвагах. Нейромережі потребують даних для навчання — чим якісніші дані, тим кращий результат. Сучасні мовні моделі навчені на мільярдах текстів і здатні генерувати зв’язні відповіді. Важливим викликом залишається пояснюваність рішень, які приймає ШІ.`,
+  q:[
+   {q:'Основа сучасного ШІ — це…',opts:['Жорсткі правила','Машинне навчання','Випадкові числа','Таблиці рішень'],a:1,ex:'Модель сама знаходить закономірності у даних — це машинне навчання.'},
+   {q:'З чого складається нейронна мережа?',opts:['З транзисторів','З баз даних','З шарів штучних нейронів','З операційних систем'],a:2,ex:'Мережа — це шари нейронів, що обробляють і передають сигнали.'},
+   {q:'Що відбувається під час навчання нейромережі?',opts:['Видаляються зайві файли','Підлаштовуються вагові коефіцієнти','Збільшується обсяг памʼяті','Змінюється мова програмування'],a:1,ex:'Мережа коригує ваги згідно з помилкою прогнозу.'},
+   {q:'Глибоке навчання — це…',opts:['Навчання під водою','Використання багатошарових мереж','Навчання без даних','Ручне програмування правил'],a:1,ex:'Deep learning застосовує мережі з багатьма шарами.'},
+   {q:'Для чого потрібні великі масиви даних у ШІ?',opts:['Для економії електроенергії','Для навчання моделі','Для захисту від вірусів','Для кольорового друку'],a:1,ex:'Чим більше якісних даних, тим краще модель вчиться розпізнавати патерни.'},
+   {q:'Алгоритм зворотного поширення працює разом із…',opts:['Швидким сортуванням','Градієнтним спуском','Бінарним пошуком','Хешуванням'],a:1,ex:'Помилка поширюється назад, а градієнтний спуск мінімізує її.'},
+   {q:'Мовні моделі навчаються на…',opts:['Десятках речень','Мільярдах текстів','Картинках з календаря','Мелодіях'],a:1,ex:'Великі мовні моделі тренують на величезних корпусах текстів.'},
+   {q:'Важливий виклик сучасного ШІ — це…',opts:['Занадто мала вага серверів','Пояснюваність рішень','Відсутність інтернету','Забагато кнопок'],a:1,ex:'Часто важко пояснити, чому модель ухвалила саме таке рішення.'}
+  ]},
+ {name:'Свій текст',text:''}
+];
+const DEMO_TEXT=TOPICS[0].text;
+
+/* ================= АНАЛІЗ ================= */
+const STOP=new Set(('і та що як це для з до на у не його її їх ми ви він вона вони є був була були цього ця цей які який яка також або але тому бо при про між через над під без уже ще дуже може можна так там тут якій якіх якіми ж би сам сама самі все всі тоді коли де хто теж лише навіть після перед більш менш один одна одні два три свій своя свої такий така такі кожен кожна буде будуть мав мала мали має мають той та те тих цих цим тим із ій їм їй потребують потребує потребуючи рішень рішення інтелекту людського роботу роботи робота застосовується застосовуються використовує використовуються важлива важливим важливими навколо багатьох багато саме нові нових додає додають зберігає зберігають форматі кількох завдяки часто рідко далі першому другому першого першій першим першими наприклад проте водночас разом окрім понад').split(/\s+/));
+function tokenize(t){return (t.toLowerCase().match(/[а-яa-zіїєґ0-9'’-]{3,}/gi)||[])}
+function splitSent(t){return (t.replace(/\s+/g,' ').match(/[^.!?…]+[.!?…]*/g)||[]).map(s=>s.trim()).filter(s=>s.length>25)}
+function keywords(text,n=10){
+  const freq={};tokenize(text).forEach(w=>{if(!STOP.has(w))freq[w]=(freq[w]||0)+1});
+  return Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,n).map(e=>e[0]);
+}
+function summarize(text,n){
+  const sents=splitSent(text);if(!sents.length)return{theses:[],summary:'',terms:[]};
+  const terms=keywords(text,10),set=new Set(terms);
+  const scored=sents.map((s,i)=>({s,i,score:0}));
+  scored.forEach(o=>{tokenize(o.s).forEach(w=>{if(set.has(w))o.score+=1});
+    if(o.i===0||o.i===1)o.score*=1.25;});
+  const top=scored.slice().sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,n).sort((a,b)=>a.i-b.i);
+  const theses=top.map(o=>o.s.replace(/[.!?…]+$/,''));
+  const summary=theses.slice(0,3).join('. ')+'.';
+  return{theses,summary,terms};
+}
+function buildClozeTest(text,count){
+  const sents=splitSent(text);const kws=keywords(text,14);
+  const picked=[];const used=new Set();
+  for(const kw of kws){
+    if(picked.length>=count)break;
+    const idx=sents.findIndex(s=>s.toLowerCase().includes(kw)&&!used.has(s));
+    if(idx<0)continue;
+    const sentence=sents[idx];used.add(sentence);
+    const qtext=sentence.replace(new RegExp(kw,'i'),'_____');
+    if(qtext===sentence)continue;
+    const distr=kws.filter(k=>k!==kw&&!sentence.toLowerCase().includes(k)).slice(0,3);
+    while(distr.length<3)distr.push(['механізм','процес','система'][distr.length]);
+    const opts=[...distr,kw].sort(()=>Math.random()-.5);
+    picked.push({q:'Яке слово пропущено: «'+qtext+'»',opts,a:opts.indexOf(kw),
+      ex:'Правильне слово — «'+kw+'». Воно є ключовим поняттям цього матеріалу.'});
+  }
+  return picked;
+}
+
+/* ================= UI ================= */
+const tabsBox=document.getElementById('topicTabs'),srcText=document.getElementById('srcText');
+const status=document.getElementById('status'),statusText=document.getElementById('statusText');
+const results=document.getElementById('results');
+let curTopic=0;
+function hideResults(){results.classList.remove('on','single');document.getElementById('summaryCard').style.display='';document.getElementById('testCard').style.display='';}
+function setTopicTab(i){document.querySelectorAll('.tab').forEach((x,j)=>x.classList.toggle('active',j===i));}
+TOPICS.forEach((t,i)=>{
+  const b=document.createElement('button');b.className='tab';b.type='button';b.textContent=t.name;
+  b.onclick=()=>{curTopic=i;hideResults();setTopicTab(i);srcText.value=t.text||'';};
+  tabsBox.appendChild(b);
+});
+setTopicTab(0);
+srcText.value=TOPICS[0].text;
+document.getElementById('chipDemo').onclick=()=>{srcText.value=DEMO_TEXT;curTopic=0;setTopicTab(0);hideResults();};
+document.getElementById('chipClear').onclick=()=>{srcText.value='';curTopic=TOPICS.length-1;setTopicTab(TOPICS.length-1);hideResults();srcText.focus();};
+srcText.addEventListener('input',()=>{hideResults();});
+document.querySelectorAll('.choice-btn').forEach(button=>{
+  button.addEventListener('click',()=>{
+    document.getElementById(button.dataset.select).value=button.dataset.value;
+    document.querySelectorAll('.choice-btn[data-select="'+button.dataset.select+'"]').forEach(item=>item.classList.toggle('active',item===button));
+  });
+});
+function flash(msg,ms){statusText.textContent=msg;status.classList.add('on');setTimeout(()=>status.classList.remove('on'),ms);}
+function busy(msg,ms,cb){statusText.textContent=msg;status.classList.add('on');setTimeout(()=>{status.classList.remove('on');cb();},ms);}
+
+/* конспект */
+document.getElementById('btnSummary').onclick=()=>{
+  const text=srcText.value.trim();
+  if(text.split(/\s+/).length<15){flash('⚠ Потрібно більше тексту (мінімум ~15 слів)',2200);return;}
+  busy('Алгоритм аналізує текст і виділяє головне…',900+Math.random()*700,()=>{
+    const n=+document.getElementById('summaryLen').value;
+    const data=summarize(text,n);
+    if(!data.theses.length){flash('⚠ Не вдалося виділити речення. Додай зв’язний текст із реченнями.',2800);return;}
+    const th=document.getElementById('theses'),tm=document.getElementById('terms');
+    th.innerHTML='';tm.innerHTML='';
+    data.theses.forEach((t,i)=>{const d=document.createElement('div');d.className='thesis';
+      d.style.animationDelay=(i*.12)+'s';const dot=document.createElement('span');dot.className='dot';const para=document.createElement('p');para.textContent=t;d.append(dot,para);th.appendChild(d);});
+    data.terms.forEach((t,i)=>{const c=document.createElement('span');c.className='term';
+      c.style.animationDelay=(data.theses.length*.12+i*.09)+'s';c.textContent=t;tm.appendChild(c);});
+    const summaryBox=document.getElementById('summaryBox');summaryBox.replaceChildren();
+    const label=document.createElement('b');label.textContent='Підсумок: ';
+    summaryBox.append(label,document.createTextNode(data.summary));
+    document.getElementById('summaryCard').style.display='';
+    document.getElementById('testCard').style.display='none';
+    results.classList.add('on','single');
+    document.getElementById('summaryCard').scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+};
+
+/* тест */
+let questions=[],answered=0,score=0;
+function renderTest(list){
+  questions=list;answered=0;score=0;
+  document.getElementById('testBadge').textContent='0 з '+list.length;
+  document.getElementById('scoreWrap').classList.remove('on');
+  const box=document.getElementById('questions');box.innerHTML='';
+  list.forEach((Q,qi)=>{
+    const b=document.createElement('div');b.className='q-block';b.style.animationDelay=(qi*.1)+'s';
+    const question=document.createElement('div');question.className='q-text';
+    const number=document.createElement('span');number.className='qnum';number.textContent=(qi+1)+'.';
+    question.append(number,document.createTextNode(Q.q));b.appendChild(question);
+    Q.opts.forEach((o,oi)=>{const option=document.createElement('button');option.type='button';option.className='opt';option.dataset.q=qi;option.dataset.o=oi;
+      const radio=document.createElement('span');radio.className='radio';option.append(radio,document.createTextNode(o));b.appendChild(option);});
+    const explanation=document.createElement('div');explanation.className='explain';explanation.textContent='💡 '+Q.ex;b.appendChild(explanation);
+    box.appendChild(b);
+  });
+  box.querySelectorAll('.opt').forEach(opt=>opt.onclick=()=>answer(opt));
+}
+function answer(opt){
+  const qi=+opt.dataset.q,oi=+opt.dataset.o,Q=questions[qi];
+  const block=opt.closest('.q-block');
+  if(block.dataset.done)return;block.dataset.done='1';
+  block.querySelectorAll('.opt').forEach(o=>{o.classList.add('disabled');o.disabled=true;});
+  const correct=block.querySelectorAll('.opt')[Q.a];correct.classList.add('correct');
+  const goodMark=document.createElement('span');goodMark.className='mark good';goodMark.textContent='правильно';correct.appendChild(goodMark);
+  if(oi===Q.a){score++;}
+  else{opt.classList.add('wrong');const badMark=document.createElement('span');badMark.className='mark bad';badMark.textContent='ваша відповідь';opt.appendChild(badMark);}
+  block.querySelector('.explain').classList.add('show');
+  answered++;
+  document.getElementById('testBadge').textContent=answered+' з '+questions.length;
+  if(answered===questions.length){
+    const pct=Math.round(score/questions.length*100);
+    const wrap=document.getElementById('scoreWrap');wrap.classList.add('on');
+    document.getElementById('scoreBig').textContent=score;
+    document.getElementById('ringVal').textContent=pct+'%';
+    document.getElementById('scoreMsg').textContent=
+      pct>=80?'🏆 Відмінний результат! Матеріал засвоєно.':
+      pct>=50?'👍 Непогано — ще один прохід, і буде ідеально.':
+      '📚 Варто перечитати конспект і спробувати ще раз.';
+    document.getElementById('ringArc').style.strokeDashoffset=175.9*(1-pct/100);
+    wrap.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+}
+document.getElementById('btnTest').onclick=()=>{
+  const count=+document.getElementById('testLen').value;
+  const text=srcText.value.trim();
+  if(text.split(/\s+/).filter(Boolean).length<15){flash('⚠ Додай більше тексту (мінімум приблизно 15 слів)',2400);return;}
+  const bank=(curTopic<TOPICS.length-1&&text===TOPICS[curTopic].text)?TOPICS[curTopic].q:null;
+  busy('Формуються запитання…',800+Math.random()*700,()=>{
+    let list;
+    if(bank&&bank.length>=count){list=bank.slice(0,count);}
+    else{list=buildClozeTest(text,count);
+      if(list.length<count){flash('⚠ Недостатньо матеріалу для тесту — додай більше тексту',2600);return;}}
+    renderTest(list);
+    document.getElementById('summaryCard').style.display='none';
+    document.getElementById('testCard').style.display='';
+    results.classList.add('on','single');
+    document.getElementById('testCard').scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+};
+</script>
+</body>
+</html>
